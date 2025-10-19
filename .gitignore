@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Node / server
+node_modules/
+server/node_modules/
+npm-debug.log
+
+# Environment secrets
+.env
+server/.env
+
+# Build artifacts (if any later)
+dist/
+build/
+
+# Logs
+*.log

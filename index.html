@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Local Events Map – Day 3</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <style>
+    html, body { height: 100%; margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    #map { height: 100vh; width: 100%; }
+
+    .controls{
+      position:absolute; z-index:1000;
+      top:12px; right:12px; /* move to top-right */
+      background:rgba(255,255,255,0.95);
+      padding:10px; border-radius:12px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.12);
+      display:flex; flex-direction:column; gap:8px;  /* two rows */
+      max-width:min(92vw, 720px);
+    }
+
+    .controls .row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .controls .label{ font-weight:600; margin-right:2px; }
+    .controls button{
+      border:0; padding:8px 10px; border-radius:8px; cursor:pointer; background:#f2f2f2;
+    }
+
+    .controls input[type="date"]{
+      padding: 7px 8px; border: 1px solid #ddd; border-radius: 8px; background: #fff;
+    }
+    .controls .row span { display:flex; align-items:center; }
+
+    .controls button.active{ background:#e0e0e0; }
+
+    /* Popup “card” */
+    .event-card { min-width: 220px; line-height: 1.35; }
+    .event-title { font-weight: 700; margin-bottom: 2px; }
+    .event-venue { color: #444; }
+    .event-time { color: #666; font-size: 12px; }
+    .event-actions { margin-top: 8px; display: flex; gap: 8px; }
+    .event-actions a {
+      text-decoration: none; padding: 6px 8px; border-radius: 6px; background: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+<div class="controls">
+  <div class="row">
+    <button id="locateBtn" title="Center on my location">📍 My location</button>
+    <span class="label">Filter:</span>
+    <button class="filterBtn active" data-filter="all">All</button>
+    <button class="filterBtn" data-filter="music">Music</button>
+    <button class="filterBtn" data-filter="art">Art</button>
+    <button class="filterBtn" data-filter="tech">Tech</button>
+  </div>
+
+  <div class="row">
+    <span class="label">Date:</span>
+    <button class="dateBtn active" data-date="all">All</button>
+    <button class="dateBtn" data-date="today">Today</button>
+    <button class="dateBtn" data-date="week">This Week</button>
+  </div>
+
+  <div class="row">
+    <span class="label">Custom range:</span>
+    <input id="startDate" type="date" />
+    <span>→</span>
+    <input id="endDate" type="date" />
+    <button id="applyRangeBtn">Apply</button>
+    <button id="clearRangeBtn">Clear</button>
+  </div>
+
+</div>
+
+  <div id="map" role="region" aria-label="Events map"></div>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <script>
+    // 1) Init map centered on Munich
+    const MUNICH = [48.1351, 11.5820];
+    const map = L.map('map', { zoomControl: true }).setView(MUNICH, 12);
+    map.zoomControl.setPosition('bottomleft'); // <-- add this line
+
+    // 2) OSM tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    // Small color map for categories (for circle markers)
+    const categoryColor = {
+      music: '#1f78ff',
+      art:   '#8e6cff',
+      tech:  '#16a34a',
+      default: '#ff4d4f'
+    };
+
+    let markers = []; // keep references for filtering
+    let eventsData = [];
+
+    // 3) “My location” button
+    document.getElementById('locateBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        alert('Geolocation is not supported by your browser.');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const here = [pos.coords.latitude, pos.coords.longitude];
+          map.setView(here, 14);
+          L.circleMarker(here, { radius: 8 }).addTo(map).bindPopup('You are here');
+        },
+        (err) => {
+          console.warn(err);
+          alert('Could not get your location (check permissions).');
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    });
+
+// 4) Load local + live events and place markers
+async function loadEvents() {
+  let local = [];
+  try {
+    const r1 = await fetch('events.json');
+    local = await r1.json();
+  } catch (e) {
+    console.warn('Local events.json missing or invalid:', e);
+  }
+
+  let live = [];
+  try {
+    const r2 = await fetch('/api/events?city=Munich&days=7');
+    const data = await r2.json();
+    live = Array.isArray(data.events) ? data.events : [];
+  } catch (e) {
+    console.warn('Live events fetch failed:', e);
+  }
+
+  //eventsData = [...live, ...local]; // merge both
+  eventsData = live;   // only real (Ticketmaster) events
+  renderMarkers(eventsData);
+}
+
+loadEvents(); // call once after map setup
+
+    function renderMarkers(list) {
+      // clear old markers
+      markers.forEach(m => map.removeLayer(m));
+      markers = [];
+
+      list.forEach(ev => {
+        const color = categoryColor[ev.category] || categoryColor.default;
+        
+        // choose color per category
+        const colorMap = {
+          music: '#ff4d4f',   // red
+          art:   '#1f78ff',   // blue
+          tech:  '#16a34a',   // green
+          default: '#8a8a8a'  // grey
+        };
+        const pinColor = colorMap[(ev.category || '').toLowerCase().trim()] || colorMap.default;
+
+        // solid SVG pin (no glow)
+        const svg = `
+        <svg width="26" height="34" viewBox="0 0 26 34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- pin body -->
+          <path d="M13 0c-6.5 0-11.5 5-11.5 11.5 0 8.7 11.5 22.5 11.5 22.5S24.5 20.2 24.5 11.5C24.5 5 19.5 0 13 0z"
+                fill="${pinColor}" />
+          <!-- inner highlight -->
+          <circle cx="13" cy="11.5" r="4.2" fill="#ffffff" fill-opacity="0.92"/>
+        </svg>
+        `;
+
+        const icon = L.divIcon({
+          html: svg,
+          className: '',           // no default Leaflet styles
+          iconSize: [26, 34],      // matches SVG size
+          iconAnchor: [13, 34],    // tip of pin touches the point
+          popupAnchor: [0, -28]    // popup above the pin
+        });
+
+        const marker = L.marker([ev.lat, ev.lng], { icon }).addTo(map);
+
+        const popupHtml = `
+          <div class="event-card">
+            <div class="event-title">${ev.title}</div>
+            <div class="event-venue">${ev.venue}</div>
+            <div class="event-time">${ev.time}</div>
+            <div class="event-actions">
+              <a href="${ev.url}" target="_blank" rel="noopener">Details</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.venue + ' Munich')}"
+                 target="_blank" rel="noopener">Open in Google Maps</a>
+            </div>
+          </div>
+        `;
+        marker.bindPopup(popupHtml);
+        marker.evCategory = (ev.category || '').toLowerCase().trim(); // normalize
+        markers.push(marker);
+      });
+    }
+
+    // 5) Simple filtering
+    const filterButtons = document.querySelectorAll('.filterBtn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const value = (btn.dataset.filter || 'all').toLowerCase().trim();
+        if (value === 'all') {
+          markers.forEach(m => m.addTo(map));
+        } else {
+          markers.forEach(m => {
+            if (m.evCategory === value) {
+              m.addTo(map);
+            } else {
+              map.removeLayer(m);
+            }
+          });
+        }
+      });
+    });
+
+    // --- Date filtering ---
+    const dateButtons = document.querySelectorAll('.dateBtn');
+    dateButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        dateButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilters();
+      });
+    });
+
+    // Custom range elements
+    const startInput = document.getElementById('startDate');
+    const endInput   = document.getElementById('endDate');
+    const applyRangeBtn = document.getElementById('applyRangeBtn');
+    const clearRangeBtn = document.getElementById('clearRangeBtn');
+
+    // When user clicks Apply, use custom range (and visually clear preset selection)
+    applyRangeBtn.addEventListener('click', () => {
+      // Remove active state from preset date buttons to indicate custom mode
+      document.querySelectorAll('.dateBtn').forEach(b => b.classList.remove('active'));
+      applyFilters();
+    });
+
+    // Clear custom range and go back to preset "All"
+    clearRangeBtn.addEventListener('click', () => {
+      startInput.value = '';
+      endInput.value = '';
+      // Reset to All
+      document.querySelectorAll('.dateBtn').forEach(b => b.classList.remove('active'));
+      const allBtn = document.querySelector('.dateBtn[data-date="all"]');
+      if (allBtn) allBtn.classList.add('active');
+      applyFilters();
+    });
+
+    // Combine category + date filters
+    function applyFilters() {
+    const activeCategoryBtn = document.querySelector('.filterBtn.active');
+    const activeDateBtn = document.querySelector('.dateBtn.active');
+    const cat = (activeCategoryBtn?.dataset.filter || 'all').toLowerCase();
+
+    // Helper: start-of-day / end-of-day (local)
+    const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+
+    // Determine date window
+    let rangeStart = null;
+    let rangeEnd = null; // exclusive
+
+    // If user set a custom range, that takes priority
+    if (startInput.value || endInput.value) {
+      if (startInput.value) {
+        const s = new Date(startInput.value + 'T00:00:00');
+        rangeStart = startOfDay(s);
+      }
+      if (endInput.value) {
+        const e = new Date(endInput.value + 'T00:00:00');
+        rangeEnd = addDays(startOfDay(e), 1); // include full end day
+      }
+      // If only start is provided, default end to start+1 day
+      if (rangeStart && !rangeEnd) rangeEnd = addDays(rangeStart, 1);
+    } else {
+      // Use preset buttons (All / Today / This Week)
+      const dateFilter = activeDateBtn?.dataset.date || 'all';
+      const now = new Date();
+      const todayStart = startOfDay(now);
+      const todayEnd = addDays(todayStart, 1);
+      const weekEnd = addDays(todayStart, 7);
+
+      if (dateFilter === 'today') {
+        rangeStart = todayStart;
+        rangeEnd = todayEnd;
+      } else if (dateFilter === 'week') {
+        rangeStart = todayStart;
+        rangeEnd = weekEnd;
+      } // 'all' leaves both null => no date filtering
+    }
+
+    const filtered = eventsData.filter(ev => {
+      const evDate = new Date(ev.date);
+      const matchCategory = cat === 'all' || (ev.category || '').toLowerCase() === cat;
+
+      let matchDate = true;
+      if (rangeStart && rangeEnd) {
+        matchDate = evDate >= rangeStart && evDate < rangeEnd;
+      } else if (rangeStart && !rangeEnd) {
+        matchDate = evDate >= rangeStart;
+      } else if (!rangeStart && rangeEnd) {
+        matchDate = evDate < rangeEnd;
+      }
+
+      return matchCategory && matchDate;
+    });
+
+    renderMarkers(filtered);
+  }
+
+    // when category buttons are clicked, call applyFilters instead of direct marker manipulation
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilters();
+      });
+    });
+  </script>
+</body>
+</html>
