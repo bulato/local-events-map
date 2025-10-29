@@ -1,0 +1,3 @@
+[submodule "integrations/ra-scraper"]
+	path = integrations/ra-scraper
+	url = https://github.com/djb-gt/resident-advisor-events-scraper
