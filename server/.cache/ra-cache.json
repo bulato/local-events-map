@@ -1,0 +1,341 @@
+{
+  "areaId:munich": 151,
+  "geo:haus der kunst, munich, germany": {
+    "lat": 48.1441169,
+    "lng": 11.5859625
+  },
+  "geo:pimpernel, munich, germany": {
+    "lat": 48.1323398,
+    "lng": 11.5672627
+  },
+  "geo:palais, munich, germany": {
+    "lat": 48.1402808,
+    "lng": 11.5736898
+  },
+  "geo:import export, munich, germany": {
+    "lat": 48.1594601,
+    "lng": 11.5501251
+  },
+  "geo:rote sonne, munich, germany": {
+    "lat": 48.1421809,
+    "lng": 11.5701425
+  },
+  "geo:bahnwärter thiel, munich, germany": {
+    "lat": 48.1222748,
+    "lng": 11.5548426
+  },
+  "geo:legal, munich, germany": {
+    "lat": 48.1324587,
+    "lng": 11.5666478
+  },
+  "geo:p1, munich, germany": {
+    "lat": 48.087475,
+    "lng": 11.5576157
+  },
+  "geo:blitz, munich, germany": {
+    "lat": 48.1313416,
+    "lng": 11.5859253
+  },
+  "geo:löwenbräukeller, munich, germany": {
+    "lat": 48.148114,
+    "lng": 11.5583203
+  },
+  "geo:live evil, munich, germany": {
+    "lat": 48.1326797,
+    "lng": 11.5907867
+  },
+  "geo:goldener reiter, munich, germany": {
+    "lat": 48.1325803,
+    "lng": 11.5729028
+  },
+  "geo:holy home, munich, germany": {
+    "lat": 48.1311497,
+    "lng": 11.5760748
+  },
+  "geo:kulturhaus milbertshofen, munich, germany": {
+    "lat": 48.1821202,
+    "lng": 11.5671635
+  },
+  "geo:tonhalle, munich, germany": {
+    "lat": 48.1239122,
+    "lng": 11.6069132
+  },
+  "geo:kesselhaus, munich, germany": {
+    "lat": 48.1960807,
+    "lng": 11.4635265
+  },
+  "geo:unter deck, munich, germany": {
+    "lat": 48.1350384,
+    "lng": 11.5711402
+  },
+  "geo:pacha, munich, germany": {
+    "lat": 48.142124,
+    "lng": 11.5697566
+  },
+  "geo:lieberscholli, munich, germany": {
+    "lat": 48.1419461,
+    "lng": 11.5160103
+  },
+  "geo:roody tanzcafe giesing, munich, germany": {
+    "lat": 48.1113156,
+    "lng": 11.5707629
+  },
+  "geo:muffatwerk, munich, germany": {
+    "lat": 48.1328909,
+    "lng": 11.5894872
+  },
+  "geo:saffers winzerwelt, munich, germany": {
+    "lat": 48.1264184,
+    "lng": 11.5784057
+  },
+  "geo:baader café, munich, germany": {
+    "lat": 48.1292319,
+    "lng": 11.5771318
+  },
+  "geo:gasteig, munich, germany": {
+    "lat": 48.1315583,
+    "lng": 11.5908417
+  },
+  "geo:technikum, munich, germany": {
+    "lat": 48.1235061,
+    "lng": 11.6066109
+  },
+  "geo:filmcasino, munich, germany": {
+    "lat": 48.143851,
+    "lng": 11.5785894
+  },
+  "geo:feierwerk, munich, germany": {
+    "lat": 48.1285632,
+    "lng": 11.5346036
+  },
+  "areaId:berlin": 34,
+  "geo:zenner, berlin, germany": {
+    "lat": 52.4873221,
+    "lng": 13.4774679
+  },
+  "geo:lokschuppen berlin, berlin, germany": {
+    "lat": 52.5366075,
+    "lng": 13.3416455
+  },
+  "geo:kater, berlin, germany": {
+    "lat": 52.5119029,
+    "lng": 13.4253649
+  },
+  "geo:rso.berlin, berlin, germany": {
+    "lat": 52.459911,
+    "lng": 13.5053346
+  },
+  "geo:m-bia, berlin, germany": {
+    "lat": 52.5226319,
+    "lng": 13.4092273
+  },
+  "geo:æden, berlin, germany": {
+    "lat": 52.497313,
+    "lng": 13.4495159
+  },
+  "geo:://about blank, berlin, germany": {
+    "lat": 52.5024767,
+    "lng": 13.466302
+  },
+  "geo:prince charles, berlin, germany": {
+    "lat": 52.5032996,
+    "lng": 13.4087274
+  },
+  "geo:oxi, berlin, germany": {
+    "lat": 52.5076121,
+    "lng": 13.4749435
+  },
+  "geo:birgit, berlin, germany": {
+    "lat": 52.4975973,
+    "lng": 13.45011
+  },
+  "geo:ost, berlin, germany": {
+    "lat": 52.4970681,
+    "lng": 13.4650321
+  },
+  "geo:hoppetosse, berlin, germany": {
+    "lat": 52.4979706,
+    "lng": 13.4786342
+  },
+  "geo:ritter butzke, berlin, germany": {
+    "lat": 52.5030121,
+    "lng": 13.4081361
+  },
+  "geo:renate, berlin, germany": {
+    "lat": 52.4973901,
+    "lng": 13.4653065
+  },
+  "geo:coco boule, berlin, germany": {
+    "lat": 52.5029816,
+    "lng": 13.4099357
+  },
+  "geo:ohm, berlin, germany": {
+    "lat": 52.5105954,
+    "lng": 13.4197888
+  },
+  "geo:zur klappe, berlin, germany": {
+    "lat": 52.4930462,
+    "lng": 13.3871533
+  },
+  "geo:ava club, berlin, germany": {
+    "lat": 52.5029373,
+    "lng": 13.4473091
+  },
+  "geo:lark, berlin, germany": {
+    "lat": 52.5130237,
+    "lng": 13.4227766
+  },
+  "geo:ber, berlin, germany": {
+    "lat": 52.467505,
+    "lng": 13.4391659
+  },
+  "geo:humboldthain club, berlin, germany": {
+    "lat": 52.5441625,
+    "lng": 13.3787124
+  },
+  "geo:arkaoda berlin, berlin, germany": {
+    "lat": 52.4738852,
+    "lng": 13.4425685
+  },
+  "geo:bulbul berlin, berlin, germany": {
+    "lat": 52.4993312,
+    "lng": 13.4242521
+  },
+  "geo:paloma, berlin, germany": {
+    "lat": 52.5141696,
+    "lng": 13.4646822
+  },
+  "geo:fitzroy, berlin, germany": {
+    "lat": 52.5130757,
+    "lng": 13.4228651
+  },
+  "geo:napoleon komplex, berlin, germany": {
+    "lat": 52.5035754,
+    "lng": 13.4585291
+  },
+  "geo:der weiße hase, berlin, germany": {
+    "lat": 52.5075831,
+    "lng": 13.4545322
+  },
+  "geo:gretchen, berlin, germany": {
+    "lat": 52.4960671,
+    "lng": 13.3874672
+  },
+  "geo:mahalla, berlin, germany": {
+    "lat": 52.4594502,
+    "lng": 13.5236581
+  },
+  "geo:orangerie neukölln, berlin, germany": {
+    "lat": 52.4708958,
+    "lng": 13.4368213
+  },
+  "geo:golden gate, berlin, germany": {
+    "lat": 52.5159611,
+    "lng": 13.4169199
+  },
+  "geo:tba, berlin, germany": {
+    "lat": 52.4993694,
+    "lng": 13.3496349
+  },
+  "geo:sameheads, berlin, germany": {
+    "lat": 52.4778422,
+    "lng": 13.4394686
+  },
+  "geo:peter's, berlin, germany": {
+    "lat": 52.5373751,
+    "lng": 13.6072741
+  },
+  "geo:waschhaus, berlin, germany": {
+    "lat": 52.5388842,
+    "lng": 13.4444216
+  },
+  "geo:so36, berlin, germany": {
+    "lat": 52.5003909,
+    "lng": 13.4221612
+  },
+  "geo:crack bellmer, berlin, germany": {
+    "lat": 52.5075865,
+    "lng": 13.4547707
+  },
+  "geo:beate uwe, berlin, germany": {
+    "lat": 52.5174812,
+    "lng": 13.419024
+  },
+  "geo:meistersaal, berlin, germany": {
+    "lat": 52.5061905,
+    "lng": 13.3772102
+  },
+  "geo:klunkerkranich, berlin, germany": {
+    "lat": 52.5079304,
+    "lng": 13.5292772
+  },
+  "geo:blo-ateliers, berlin, germany": {
+    "lat": 52.5046039,
+    "lng": 13.4832995
+  },
+  "geo:soda club, berlin, germany": {
+    "lat": 52.5395232,
+    "lng": 13.4142448
+  },
+  "geo:minimal bar, berlin, germany": {
+    "lat": 52.5164827,
+    "lng": 13.4639097
+  },
+  "areaId:cologne": 143,
+  "geo:elektroküche, cologne, germany": {
+    "lat": 50.9245801,
+    "lng": 6.9780268
+  },
+  "geo:gewölbe, cologne, germany": {
+    "lat": 50.943847,
+    "lng": 6.9339207
+  },
+  "geo:friesen bar, cologne, germany": {
+    "lat": 50.9407171,
+    "lng": 6.943611
+  },
+  "geo:odonien, cologne, germany": {
+    "lat": 50.9549487,
+    "lng": 6.9399883
+  },
+  "geo:fi, cologne, germany": {
+    "lat": 50.9482109,
+    "lng": 6.8929688
+  },
+  "geo:club bahnhof ehrenfeld, cologne, germany": {
+    "lat": 50.9516879,
+    "lng": 6.915989
+  },
+  "geo:schrotty, cologne, germany": {
+    "lat": 50.9543183,
+    "lng": 6.8893193
+  },
+  "geo:bootshaus, cologne, germany": {
+    "lat": 50.951697,
+    "lng": 6.9819528
+  },
+  "geo:artheater, cologne, germany": {
+    "lat": 50.9531962,
+    "lng": 6.9184983
+  },
+  "geo:filmhaus, cologne, germany": {
+    "lat": 50.9489361,
+    "lng": 6.9492223
+  },
+  "geo:subway, cologne, germany": {
+    "lat": 50.9366935,
+    "lng": 6.9316037
+  },
+  "geo:cafe colonius, cologne, germany": {
+    "lat": 50.9480917,
+    "lng": 6.9314231
+  },
+  "geo:jaki, cologne, germany": {
+    "lat": 50.9428727,
+    "lng": 6.9350985
+  },
+  "geo:nachtigall, cologne, germany": {
+    "lat": 50.949818,
+    "lng": 6.9231055
+  }
+}
